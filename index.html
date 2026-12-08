@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NJ Center — Fashion · Baby · Bites</title>
+  <meta name="description" content="NJ Center: one temple for every NJ house — NJ Fashion, NJ Baby and NJ Bites. A single storefront, one checkout, one admin.">
+  <meta name="theme-color" content="#0c0a07">
+  <link rel="icon" href="assets/nj-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <canvas id="scene" aria-label="3D marble temple of the NJ Center" role="img"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-abaya" viewBox="0 0 24 24"><path d="M9 3c0 1.7 1.3 3 3 3s3-1.3 3-3l4 3-2 5v10H7V11L5 6z"/><path d="M12 6v15"/></symbol>
+      <symbol id="ic-kaftan" viewBox="0 0 24 24"><path d="M8 4h8l4 5-3 2v9H7v-9L4 9z"/><path d="M12 4v16"/></symbol>
+      <symbol id="ic-scarf" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 4 3 7 7 7h3l3 4-1-5a7 7 0 0 0-5-13z"/><path d="M9 9c1 2 4 3 6 2"/></symbol>
+      <symbol id="ic-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+      <symbol id="ic-onesie" viewBox="0 0 24 24"><path d="M8 4h8l1 4-2 1v3l2 1v7H7v-7l2-1V9L7 8z"/><path d="M9 3v3M15 3v3"/></symbol>
+      <symbol id="ic-blanket" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16M4 14h16M9 6v12M15 6v12"/></symbol>
+      <symbol id="ic-rattle" viewBox="0 0 24 24"><circle cx="8.5" cy="7" r="3.5"/><path d="M11 9.5 18 18M16.5 18.5l2 2"/></symbol>
+      <symbol id="ic-bassinet" viewBox="0 0 24 24"><path d="M4 12h16a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5z"/><path d="M6 18v3M18 18v3M7 12V9a2 2 0 0 1 2-2"/></symbol>
+      <symbol id="ic-dates" viewBox="0 0 24 24"><path d="M4 8h16v11H4z"/><path d="M4 8l3-4h10l3 4M8 13h8M10 13v3M14 13v3"/></symbol>
+      <symbol id="ic-sweet" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z"/><path d="M9 8c1-3 5-3 6 0M9 14h6"/></symbol>
+      <symbol id="ic-coffee" viewBox="0 0 24 24"><path d="M6 9h9v7a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 6 16z"/><path d="M15 10l4-3-3-4M15 12h3a2 2 0 0 1 0 4h-3"/></symbol>
+      <symbol id="ic-honey" viewBox="0 0 24 24"><path d="M7 9h10v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M6 6h12v3H6zM10 13c1-1.2 2.5-1.2 2.5 0s1.5 1.2 2.5 0"/></symbol>
+      <symbol id="ic-bag-ui" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    </defs>
+  </svg>
+
+  <section id="intro" class="intro">
+    <div class="intro-inner">
+      <svg class="intro-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
+        <path d="M60 8l3.4 8.2L72 19l-8.6 2.8L60 30l-3.4-8.2L48 19l8.6-2.8z" fill="currentColor" opacity="0.9"/>
+        <text x="60" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="4" fill="currentColor">NJ</text>
+        <text x="60" y="88" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.5" letter-spacing="3.4" fill="currentColor" opacity="0.75">CENTER</text>
+      </svg>
+      <p class="eyebrow">Fashion · Baby · Bites</p>
+      <h1>NJ <em>Center</em></h1>
+      <p class="intro-line">One temple. Three houses. Every NJ brand under a single roof.</p>
+      <button id="enterBtn" class="gold" type="button">Enter the temple</button>
+      <p class="intro-hint">Best with sound off — this one is all light.</p>
+    </div>
+  </section>
+
+  <header id="topbar" class="topbar" hidden>
+    <button class="brandmark" id="homeLink" type="button">NJ<i>·</i>Center</button>
+    <nav class="houses" aria-label="Houses">
+      <button type="button" data-brand="fashion">Fashion</button>
+      <button type="button" data-brand="baby">Baby</button>
+      <button type="button" data-brand="bites">Bites</button>
+      <button type="button" id="visitBtn">Visit</button>
+    </nav>
+    <button id="cartBtn" class="pill" type="button">
+      <svg class="ico" aria-hidden="true"><use href="#ic-bag-ui"/></svg>
+      <span>Cart</span><b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <div id="hallHint" class="hall-hint" hidden><span>Click a hall</span> or choose a house above</div>
+
+  <section id="brandPanel" class="brand-panel" hidden aria-live="polite">
+    <div class="brand-hero" id="brandHero">
+      <div class="brand-hero-shade"></div>
+      <button class="round" id="brandClose" type="button" aria-label="Back to the temple">←</button>
+      <div class="brand-hero-copy">
+        <p class="eyebrow" id="brandTag"></p>
+        <h2 id="brandTitle"></h2>
+        <p id="brandLine"></p>
+      </div>
+    </div>
+    <div class="brand-body">
+      <div class="section-head">
+        <p class="eyebrow">The collection</p>
+        <p class="muted" id="brandCount"></p>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="emptyGrid" class="empty" hidden>This house has no pieces yet. Add them from the admin.</p>
+    </div>
+  </section>
+
+  <aside id="cartDrawer" class="drawer" hidden aria-label="Cart">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Your selection</p>
+        <h3>Cart</h3>
+      </div>
+      <button class="round" id="cartClose" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <p id="cartEmpty" class="empty">Your cart is empty. The temple awaits.</p>
+    <div class="cart-foot">
+      <div class="cart-line"><span>Subtotal</span><b id="cartTotal">0.000 BHD</b></div>
+      <form id="checkoutForm" autocomplete="on">
+        <div class="field-row">
+          <label>Name<input id="coName" name="name" required maxlength="60" placeholder="Your name"></label>
+          <label>Phone<input id="coPhone" name="tel" required maxlength="24" placeholder="+973 …" inputmode="tel"></label>
+        </div>
+        <label>Area / delivery note<input id="coArea" name="area" maxlength="120" placeholder="Area, building, or pickup"></label>
+        <label>Order note<textarea id="coNote" name="note" rows="2" maxlength="240" placeholder="Anything we should know?"></textarea></label>
+        <button class="gold" type="submit" id="placeOrder">Place order</button>
+        <p class="form-note" id="checkoutNote">One order, one login-free checkout — spanning all three houses.</p>
+      </form>
+    </div>
+  </aside>
+
+  <div id="gate" class="modal" hidden>
+    <div class="modal-card">
+      <button class="x" type="button" data-close="gate" aria-label="Close">×</button>
+      <p class="eyebrow">NJ Center</p>
+      <h3>Admin access</h3>
+      <p class="muted small">One account manages every house — products, orders and settings.</p>
+      <form id="loginForm">
+        <label>Username<input id="loginUser" value="admin" autocomplete="username" required></label>
+        <label>Password<input id="loginPass" type="password" autocomplete="current-password" required></label>
+        <button class="gold" type="submit">Sign in</button>
+        <p class="form-note" id="loginNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin" class="admin" hidden>
+    <header class="admin-head">
+      <div>
+        <p class="eyebrow">NJ Center</p>
+        <h3>Admin</h3>
+      </div>
+      <div class="admin-head-actions">
+        <button class="ghost small" id="adminLogout" type="button">Sign out</button>
+        <button class="round" id="adminClose" type="button" aria-label="Close admin">×</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Admin sections">
+      <button type="button" data-tab="products" class="active">Products</button>
+      <button type="button" data-tab="orders">Orders <b id="orderBadge">0</b></button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+    <main class="admin-main">
+      <section data-panel="products">
+        <div class="toolbar">
+          <label class="inline">House
+            <select id="adminBrandFilter">
+              <option value="all">All houses</option>
+              <option value="fashion">NJ Fashion</option>
+              <option value="baby">NJ Baby</option>
+              <option value="bites">NJ Bites</option>
+            </select>
+          </label>
+          <button class="gold small" id="addProduct" type="button">+ Add product</button>
+        </div>
+        <div id="adminProducts" class="admin-products"></div>
+      </section>
+      <section data-panel="orders" hidden>
+        <div class="section-head tight"><p class="eyebrow">Placed orders</p><p class="muted small" id="orderSummary"></p></div>
+        <div id="adminOrders" class="admin-orders"></div>
+      </section>
+      <section data-panel="settings" hidden>
+        <form id="settingsForm" class="settings-form">
+          <div class="field-row">
+            <label>WhatsApp number<input id="setWhatsapp" placeholder="+973 3xxx xxxx"></label>
+            <label>Phone<input id="setPhone" placeholder="+973 …"></label>
+          </div>
+          <div class="field-row">
+            <label>Email<input id="setEmail" type="email" placeholder="hello@…"></label>
+            <label>Instagram<input id="setInstagram" placeholder="@njcenter"></label>
+          </div>
+          <label>Address<input id="setAddress" placeholder="Manama · Bahrain"></label>
+          <label>Opening hours<input id="setHours" placeholder="Daily · 10:00 – 22:00"></label>
+          <button class="gold small" type="submit">Save settings</button>
+          <p class="form-note" id="settingsNote"></p>
+        </form>
+        <form id="passwordForm" class="settings-form">
+          <p class="eyebrow spaced">Change admin password</p>
+          <div class="field-row">
+            <label>Current password<input id="pwCurrent" type="password" autocomplete="current-password"></label>
+            <label>New password<input id="pwNew" type="password" minlength="8" autocomplete="new-password"></label>
+          </div>
+          <button class="ghost small" type="submit">Update password</button>
+          <p class="form-note" id="passwordNote"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="productEditor" class="modal" hidden>
+    <div class="modal-card wide">
+      <button class="x" type="button" data-close="productEditor" aria-label="Close">×</button>
+      <p class="eyebrow">Catalogue</p>
+      <h3 id="editorTitle">Add product</h3>
+      <form id="productForm">
+        <input type="hidden" id="prodId">
+        <div class="field-row">
+          <label>Name<input id="prodName" required maxlength="60"></label>
+          <label>House
+            <select id="prodBrand">
+              <option value="fashion">NJ Fashion</option>
+              <option value="baby">NJ Baby</option>
+              <option value="bites">NJ Bites</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>Price (BHD)<input id="prodPrice" type="number" min="0" step="0.001" required placeholder="0.000"></label>
+          <label>Badge<input id="prodTag" maxlength="18" placeholder="New · Best seller"></label>
+        </div>
+        <label>Description<textarea id="prodDesc" rows="2" maxlength="160"></textarea></label>
+        <div class="field-row">
+          <label>Art
+            <select id="prodIcon"></select>
+          </label>
+          <label>Image URL (optional)<input id="prodImage" placeholder="https://…"></label>
+        </div>
+        <label class="check"><input id="prodFeatured" type="checkbox"> Feature first in the house</label>
+        <button class="gold" type="submit">Save product</button>
+        <p class="form-note" id="productNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="visitModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="x" type="button" data-close="visitModal" aria-label="Close">×</button>
+      <p class="eyebrow">Visit</p>
+      <h3>NJ Center</h3>
+      <dl class="visit-list" id="visitList"></dl>
+      <p class="muted small">One temple, one team — for fashion, baby and bites.</p>
+    </div>
+  </div>
+
+  <footer id="footer" class="footer" hidden>
+    <span>NJ Center · Manama, Bahrain</span>
+    <span class="footer-right">
+      <button type="button" id="visitFooter">Visit</button>
+      <button type="button" id="adminLink">Admin</button>
+    </span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>
